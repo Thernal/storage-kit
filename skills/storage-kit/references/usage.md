@@ -9,8 +9,9 @@ enum class Flags : BooleanKey { ONBOARDING_SEEN }
 val ThemeKey = key("theme", KeyCodec.codec<Theme>(encode = { it.name }, decode = { s -> Theme.entries.find { it.name == s } }))
 ```
 
-Keys live with the feature that owns the value — in its `data` layer — not in one global list. Two features
-must not use the same name in the same store.
+Keys live with the feature that owns the value — in its `data/source/`, beside the local data source that
+reads them — not in one global list. A repository reaches the store through that source, never directly. Two
+features must not use the same name in the same store.
 
 ## Calls
 
@@ -27,7 +28,7 @@ store.observeAll()                        // Flow<Map<String, String>>
 ## Tokens and sign-out
 
 ```kotlin
-class SessionRepository(private val secure: SecureKeyValueStore) {
+class SessionLocalDataSource(private val secure: SecureKeyValueStore) {
     suspend fun save(tokens: Tokens) {
         secure.set(SessionKeys.ACCESS_TOKEN, tokens.access)
         secure.set(SessionKeys.REFRESH_TOKEN, tokens.refresh)
@@ -59,7 +60,7 @@ combine(store.observeAll(), secure.observeAll()) { plain, secret ->
 
 ```kotlin
 val store = FakeKeyValueStore()                                  // or FakeSecureKeyValueStore()
-val repository = SessionRepository(FakeSecureKeyValueStore())
+val sessionLocalDataSource = SessionLocalDataSource(FakeSecureKeyValueStore())
 store.stored.value                                               // Map<String, String> written so far
 ```
 
