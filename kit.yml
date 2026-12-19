@@ -47,7 +47,8 @@ docs:
 requires:
   - plugin <alias>.kmp.library — Kotlin Multiplatform library (build-logic/convention: KmpLibraryConventionPlugin)
   - plugin <alias>.injection — Metro, for storage/wiring only (build-logic/convention: InjectionConventionPlugin)
-  - targets android, iosArm64, iosSimulatorArm64 — the same set as nav-kit and paging-kit
+  - plugin <alias>.kmp.desktop — kmp.library + a JVM target `jvm`, for a Compose Desktop app (build-logic/convention: KmpDesktopConventionPlugin)
+  - targets android, iosArm64, iosSimulatorArm64, jvm (the desktop) — the same set as nav-kit and paging-kit, and the desktop: its app provides the StorageDirectory (`jvmStorageDirectory(app)`); no secure store there yet
   - catalog kotlinx-coroutines-core, kotlinx-coroutines-test (kotlinx-coroutines = 1.11.0)
   - catalog datastore-preferences-core (datastore = 1.2.1), okio (okio = 3.16.0) — storage/impl
   - catalog kotlin-test, kotlin-test-junit (kotlin) — storage/testing ships a test suite as main code

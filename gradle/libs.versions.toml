@@ -36,7 +36,7 @@ compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compil
 # Kotlin
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-# The JUnit binding of kotlin-test's annotations, for storage/testing's contract suite on Android.
+# The JUnit binding of kotlin-test's annotations, for storage/testing's contract suite on Android and the desktop.
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 
 # KotlinX
@@ -65,4 +65,5 @@ metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 
 # Conventions (build-logic)
 storagekit-kmp-library = { id = "io.thernal.storagekit.kmp.library" }
+storagekit-kmp-desktop = { id = "io.thernal.storagekit.kmp.desktop" }
 storagekit-injection = { id = "io.thernal.storagekit.injection" }
