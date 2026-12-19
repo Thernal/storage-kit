@@ -1,6 +1,6 @@
 # storage-kit
 
-Local key-value storage for Compose Multiplatform (android, iosArm64, iosSimulatorArm64): typed keys,
+Local key-value storage for Compose Multiplatform (android, iosArm64, iosSimulatorArm64, and the desktop: `jvm`): typed keys,
 a plain store over DataStore, and a secure one — encrypted with an Android Keystore key on Android, in
 the Keychain on iOS — behind one suspend-and-`Flow` contract. Keys are values or enums:
 
@@ -76,7 +76,9 @@ The same by hand, from a clone of this repository.
 ## Targets
 
 `android`, `iosArm64`, `iosSimulatorArm64` — the same set as nav-kit and paging-kit, so the kits sit in
-one application.
+one application — and `jvm` for a Compose Desktop app (`<alias>.kmp.desktop`). On the desktop the app's
+graph provides the `StorageDirectory` (`jvmStorageDirectory("<app>")`: the system's place for an app's
+data); there is no secure store there yet.
 
 ## Building
 

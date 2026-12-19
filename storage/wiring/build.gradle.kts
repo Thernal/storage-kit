@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.storagekit.kmp.library)
+    alias(libs.plugins.storagekit.kmp.desktop)
     alias(libs.plugins.storagekit.injection)
 }
 

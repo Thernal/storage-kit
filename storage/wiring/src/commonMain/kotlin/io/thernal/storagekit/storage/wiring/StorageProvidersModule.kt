@@ -12,7 +12,9 @@ import io.thernal.storagekit.storage.impl.data.preferences.preferencesKeyValueSt
 /**
  * Binds the plain store into an application graph. The directory and the secure store are
  * platform bindings — `StorageAndroidProvidersModule` (which needs an Android `Context` in the graph) and
- * `StorageIosProvidersModule`. Every binding is a singleton: DataStore allows one instance per file.
+ * `StorageIosProvidersModule`. On the desktop the app's graph provides the directory itself
+ * (`jvmStorageDirectory("<app>")`: a JVM has no bundle to name it), and there is no secure store yet.
+ * Every binding is a singleton: DataStore allows one instance per file.
  */
 @BindingContainer
 @ContributesTo(AppScope::class)

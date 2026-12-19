@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.storagekit.kmp.library)
+    alias(libs.plugins.storagekit.kmp.desktop)
 }
 
 kotlin {
@@ -17,6 +18,11 @@ kotlin {
         // Test source sets get kotlin-test's platform binding automatically; main ones do not. iOS
         // needs none — Kotlin/Native's test annotations are built in.
         androidMain {
+            dependencies {
+                implementation(libs.kotlin.test.junit)
+            }
+        }
+        jvmMain {
             dependencies {
                 implementation(libs.kotlin.test.junit)
             }
